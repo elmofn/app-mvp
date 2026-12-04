@@ -323,9 +323,7 @@ export default function HomeScreen() {
       activeOpacity={0.85}
       onPress={() => { /* TODO (passo 2): abrir leitor de cartao de embarque / cupom fiscal */ }}
     >
-      <View style={styles.dualIconWrapper}>
-        <CameraIcon size={24} color={colors.brand.primary} weight="regular" />
-      </View>
+      <CameraIcon size={32} color="#0F022D" weight="regular" />
       <Text style={styles.dualCardText} numberOfLines={3}>{t('home.scanDocButton')}</Text>
     </TouchableOpacity>
   </Animated.View>
@@ -336,9 +334,7 @@ export default function HomeScreen() {
       activeOpacity={0.85}
       onPress={() => { /* TODO (passo 2): abrir pagamento via QR Code */ }}
     >
-      <View style={styles.dualIconWrapper}>
-        <QrCodeIcon size={24} color={colors.brand.primary} weight="regular" />
-      </View>
+      <QrCodeIcon size={32} color="#0F022D" weight="regular" />
       <Text style={styles.dualCardText} numberOfLines={3}>{t('home.payQrButton')}</Text>
     </TouchableOpacity>
   </Animated.View>
@@ -626,14 +622,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     minHeight: 112,
-  },
-  dualIconWrapper: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(116, 88, 227, 0.12)',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   dualCardText: {
     fontSize: 12,

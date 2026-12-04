@@ -66,6 +66,14 @@ export default function QrPaymentScreen() {
             // de travar numa "nova aba" (mesmo comportamento do marketplace).
             setSupportMultipleWindows={false}
             javaScriptCanOpenWindowsAutomatically
+            // Camera: a pagina chama getUserMedia para escanear o QR Code. iOS
+            // concede o acesso a camera a WebView (o OS ainda pede a permissao
+            // 1x via NSCameraUsageDescription); no Android a RNWebView ja
+            // solicita a permissao de runtime. inline + sem gesto para o preview
+            // da camera abrir direto.
+            mediaCapturePermissionGrantType="grant"
+            allowsInlineMediaPlayback
+            mediaPlaybackRequiresUserAction={false}
             onLoadEnd={() => setInitialLoading(false)}
           />
           {initialLoading ? (

@@ -23,6 +23,9 @@ export const APP_ENV: AppEnv =
 type Endpoints = {
   // Backend proprio (conta, auth, financeiro, conteudo, alertas, faq, busca).
   travelCashApi: string;
+  // Manager (web) - paginas abertas em WebView in-app, ex.: cadastro de
+  // documento (cartao de embarque / cupom fiscal), identificado por email+nome.
+  travelCashManager: string;
   // TripEdge - busca de places / catalogo (autentica pela partner key).
   tripEdgeSearch: string;
   // TripEdge - site (Partner SSO + busca de hoteis; autentica pelo cookie de sessao).
@@ -32,11 +35,15 @@ type Endpoints = {
 const ENDPOINTS: Record<AppEnv, Endpoints> = {
   staging: {
     travelCashApi: 'https://travelcash-api-stg.azurewebsites.net',
+    travelCashManager: 'https://travelcash-manager-stg.azurewebsites.net',
     tripEdgeSearch: 'https://prod-rv-search.tripedge.com',
     tripEdgeSite: 'https://travelback-dev.tripedge.com',
   },
   production: {
     travelCashApi: 'https://travelcash-api-prd.azurewebsites.net',
+    // TODO: confirmar/preencher a URL do manager de PRODUCAO antes do build de
+    // producao (o guard abaixo avisa se seguir vazia). Em staging o teste ja roda.
+    travelCashManager: '',
     tripEdgeSearch: 'https://prod-rv-search.tripedge.com',
     tripEdgeSite: 'https://shop.travelback.com',
   },

@@ -321,7 +321,7 @@ export default function HomeScreen() {
     <TouchableOpacity
       style={styles.dualCard}
       activeOpacity={0.85}
-      onPress={() => { /* TODO (passo 2): abrir leitor de cartao de embarque / cupom fiscal */ }}
+      onPress={() => router.push('/document-reader')}
     >
       <CameraIcon size={32} color="#0F022D" weight="regular" />
       <Text style={styles.dualCardText} numberOfLines={3}>{t('home.scanDocButton')}</Text>

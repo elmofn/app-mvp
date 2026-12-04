@@ -4,12 +4,14 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import {
   BellIcon,
+  CameraIcon,
   CoinsIcon,
   EyeIcon,
   EyeSlashIcon,
   InfoIcon,
   KeyIcon,
   ListIcon,
+  QrCodeIcon,
   SuitcaseRollingIcon,
   UserIcon
 } from 'phosphor-react-native';
@@ -311,6 +313,37 @@ export default function HomeScreen() {
   */}
 </View>
 
+{/* --- ACOES RAPIDAS (linha dupla): abaixo do extrato. Leitor de documentos
+    (cartao de embarque / cupom fiscal) e pagamento via QR Code. Dividem a
+    mesma linha, cada um com metade da largura. Comportamento no proximo passo. */}
+<View style={styles.dualActions}>
+  <Animated.View entering={FadeInLeft.delay(650).duration(500)} style={styles.dualCardWrap}>
+    <TouchableOpacity
+      style={styles.dualCard}
+      activeOpacity={0.85}
+      onPress={() => { /* TODO (passo 2): abrir leitor de cartao de embarque / cupom fiscal */ }}
+    >
+      <View style={styles.dualIconWrapper}>
+        <CameraIcon size={24} color={colors.brand.primary} weight="regular" />
+      </View>
+      <Text style={styles.dualCardText} numberOfLines={3}>{t('home.scanDocButton')}</Text>
+    </TouchableOpacity>
+  </Animated.View>
+
+  <Animated.View entering={FadeInRight.delay(700).duration(500)} style={styles.dualCardWrap}>
+    <TouchableOpacity
+      style={styles.dualCard}
+      activeOpacity={0.85}
+      onPress={() => { /* TODO (passo 2): abrir pagamento via QR Code */ }}
+    >
+      <View style={styles.dualIconWrapper}>
+        <QrCodeIcon size={24} color={colors.brand.primary} weight="regular" />
+      </View>
+      <Text style={styles.dualCardText} numberOfLines={3}>{t('home.payQrButton')}</Text>
+    </TouchableOpacity>
+  </Animated.View>
+</View>
+
 {/* --- NEXT TRIP IDEAS: via payload do SignIn --- */}
 <NextTrips trips={account?.nextTrips} loading={nextTripsLoading || isRefreshing} />
 
@@ -570,6 +603,45 @@ const styles = StyleSheet.create({
   },
   actionIconWrapper: {
     marginLeft: 16,
+  },
+
+  // --- ACOES RAPIDAS EM LINHA DUPLA (abaixo do extrato) ---
+  dualActions: {
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    marginTop: 12,
+    gap: 12,
+  },
+  // Wrapper com flex:1 para cada metade (o Animated.View precisa dividir a
+  // linha; o TouchableOpacity interno preenche a altura via flex:1).
+  dualCardWrap: {
+    flex: 1,
+  },
+  dualCard: {
+    flex: 1,
+    backgroundColor: '#EDEDF2',
+    borderRadius: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 14,
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 112,
+  },
+  dualIconWrapper: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(116, 88, 227, 0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dualCardText: {
+    fontSize: 12,
+    fontFamily: fonts.bold,
+    color: colors.text.medium,
+    textAlign: 'center',
+    letterSpacing: -0.2,
+    lineHeight: 15,
   },
 
   // --- MENU OVERLAY ESTILOS ---

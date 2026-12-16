@@ -322,6 +322,7 @@ export default function HomeScreen() {
   >
     <View style={styles.actionInfo}>
       <Text style={styles.actionTitle}>{t('home.scanDocButton')}</Text>
+      <Text style={styles.actionDesc}>{t('home.scanDocDesc')}</Text>
     </View>
     <View style={styles.actionIconWrapper}>
       <CameraIcon size={32} color="#0F022D" weight="regular" />

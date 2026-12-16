@@ -11,7 +11,6 @@ import {
   InfoIcon,
   KeyIcon,
   ListIcon,
-  QrCodeIcon,
   SuitcaseRollingIcon,
   UserIcon
 } from 'phosphor-react-native';
@@ -313,9 +312,8 @@ export default function HomeScreen() {
   */}
 </View>
 
-{/* --- ACOES RAPIDAS (linha dupla): abaixo do extrato. Leitor de documentos
-    (cartao de embarque / cupom fiscal) e pagamento via QR Code. Dividem a
-    mesma linha, cada um com metade da largura. Comportamento no proximo passo. */}
+{/* --- ACAO RAPIDA: abaixo do extrato. Leitor de documentos (cartao de
+    embarque / cupom fiscal) aberto em WebView in-app. */}
 <View style={styles.dualActions}>
   <Animated.View entering={FadeInLeft.delay(650).duration(500)} style={styles.dualCardWrap}>
     <TouchableOpacity
@@ -325,17 +323,6 @@ export default function HomeScreen() {
     >
       <CameraIcon size={32} color="#0F022D" weight="regular" />
       <Text style={styles.dualCardText} numberOfLines={3}>{t('home.scanDocButton')}</Text>
-    </TouchableOpacity>
-  </Animated.View>
-
-  <Animated.View entering={FadeInRight.delay(700).duration(500)} style={styles.dualCardWrap}>
-    <TouchableOpacity
-      style={styles.dualCard}
-      activeOpacity={0.85}
-      onPress={() => router.push('/qr-payment')}
-    >
-      <QrCodeIcon size={32} color="#0F022D" weight="regular" />
-      <Text style={styles.dualCardText} numberOfLines={3}>{t('home.payQrButton')}</Text>
     </TouchableOpacity>
   </Animated.View>
 </View>

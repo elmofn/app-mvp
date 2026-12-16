@@ -312,20 +312,22 @@ export default function HomeScreen() {
   */}
 </View>
 
-{/* --- ACAO RAPIDA: abaixo do extrato. Leitor de documentos (cartao de
-    embarque / cupom fiscal) aberto em WebView in-app. */}
-<View style={styles.dualActions}>
-  <Animated.View entering={FadeInLeft.delay(650).duration(500)} style={styles.dualCardWrap}>
-    <TouchableOpacity
-      style={styles.dualCard}
-      activeOpacity={0.85}
-      onPress={() => router.push('/document-reader')}
-    >
+{/* --- ACAO RAPIDA: leitor de cartao de embarque. Mesmo design do card de
+    Extrato (actionCard), aberto em WebView in-app. */}
+<Animated.View entering={FadeInLeft.delay(650).duration(500)} style={styles.scanDocAction}>
+  <TouchableOpacity
+    style={styles.actionCard}
+    activeOpacity={0.8}
+    onPress={() => router.push('/document-reader')}
+  >
+    <View style={styles.actionInfo}>
+      <Text style={styles.actionTitle}>{t('home.scanDocButton')}</Text>
+    </View>
+    <View style={styles.actionIconWrapper}>
       <CameraIcon size={32} color="#0F022D" weight="regular" />
-      <Text style={styles.dualCardText} numberOfLines={3}>{t('home.scanDocButton')}</Text>
-    </TouchableOpacity>
-  </Animated.View>
-</View>
+    </View>
+  </TouchableOpacity>
+</Animated.View>
 
 {/* --- NEXT TRIP IDEAS: via payload do SignIn --- */}
 <NextTrips trips={account?.nextTrips} loading={nextTripsLoading || isRefreshing} />
@@ -588,35 +590,13 @@ const styles = StyleSheet.create({
     marginLeft: 16,
   },
 
-  // --- ACOES RAPIDAS EM LINHA DUPLA (abaixo do extrato) ---
-  dualActions: {
-    flexDirection: 'row',
+  // --- ACAO RAPIDA (leitor de cartao de embarque, abaixo do extrato) ---
+  // So o espacamento do container; o card em si reusa o estilo actionCard
+  // (identico ao botao de Extrato). marginTop 12 mantem o mesmo ritmo do
+  // gap da secao de quick actions logo acima.
+  scanDocAction: {
     paddingHorizontal: 20,
     marginTop: 12,
-    gap: 12,
-  },
-  // Wrapper com flex:1 para cada metade (o Animated.View precisa dividir a
-  // linha; o TouchableOpacity interno preenche a altura via flex:1).
-  dualCardWrap: {
-    flex: 1,
-  },
-  dualCard: {
-    flex: 1,
-    backgroundColor: '#EDEDF2',
-    borderRadius: 12,
-    paddingVertical: 16,
-    paddingHorizontal: 14,
-    alignItems: 'center',
-    gap: 10,
-    minHeight: 112,
-  },
-  dualCardText: {
-    fontSize: 12,
-    fontFamily: fonts.bold,
-    color: colors.text.medium,
-    textAlign: 'center',
-    letterSpacing: -0.2,
-    lineHeight: 15,
   },
 
   // --- MENU OVERLAY ESTILOS ---

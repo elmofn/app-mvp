@@ -3,8 +3,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import {
+  AirplaneTakeoffIcon,
   BellIcon,
-  CameraIcon,
   CoinsIcon,
   EyeIcon,
   EyeSlashIcon,
@@ -325,7 +325,7 @@ export default function HomeScreen() {
       <Text style={styles.actionDesc}>{t('home.scanDocDesc')}</Text>
     </View>
     <View style={styles.actionIconWrapper}>
-      <CameraIcon size={32} color="#0F022D" weight="regular" />
+      <AirplaneTakeoffIcon size={32} color="#0F022D" weight="regular" />
     </View>
   </TouchableOpacity>
 </Animated.View>
